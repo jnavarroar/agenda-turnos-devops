@@ -54,6 +54,22 @@ La página de verificación se encuentra en:
 
 http://localhost:8080/verificacion.html
 
+
+### Verificación de la respuesta HTTP
+
+Para comprobar que Nginx entrega correctamente la página
+de verificación, ejecutar desde PowerShell:
+
+```powershell
+curl.exe -I http://localhost:8080/verificacion.html
+```
+
+El resultado esperado es `HTTP/1.1 200 OK`.
+
+Esta comprobación permite verificar que la ruta obligatoria
+responde correctamente. Se complementa con el healthcheck,
+las pruebas automatizadas y la revisión de logs y métricas.
+
 Para detener y eliminar los contenedores del proyecto:
 
 `docker compose down`
