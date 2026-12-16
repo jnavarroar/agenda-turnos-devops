@@ -1,0 +1,40 @@
+# AgendaTurnos - DevOps Semana 8
+# Configuración del entorno local de desarrollo
+
+services:
+  web:
+    # Construir la imagen utilizando el Dockerfile
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: agenda-turnos-devops:1.0
+    container_name: agenda-turnos-web
+
+    # Puerto del computador : puerto de Nginx
+    ports:
+      - "8080:80"
+
+    # Comprobar que la pagina de verificacion responda
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -q -O /dev/null http://127.0.0.1/verificacion.html || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+    # Limites de recursos para el entorno simulado
+    mem_limit: 256m
+    cpus: 0.50
+
+    # Configuracion de almacenamiento de logs
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    # Reinicio manual en el entorno academico
+    restart: "no"

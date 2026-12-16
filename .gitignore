@@ -1,0 +1,21 @@
+# Variables y configuraciones privadas
+.env
+.env.*
+!.env.example
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos temporales del editor
+.vscode/
+
+# Capturas de evidencia guardadas localmente
+evidencias/
